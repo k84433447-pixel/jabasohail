@@ -1,7 +1,25 @@
-name: Build2
+name: Build
 on: workflow_dispatch
 jobs:
-  hello:
+  apk-hotel:
     runs-on: ubuntu-latest
     steps:
-      - run: echo hello
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "3.24.0", channel: stable }
+      - run: cd jabasohail-hotel && flutter create . --platforms=android,ios --org ir.jabasohail && flutter pub get && flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-hotel
+          path: jabasohail-hotel/build/app/outputs/flutter-apk/app-release.apk
+  apk-accounting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "3.24.0", channel: stable }
+      - run: cd jabasohail-accounting && flutter create . --platforms=android,ios --org ir.jabasohail && flutter pub get && flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-accounting
+          path: jabasohail-accounting/build/app/outputs/flutter-apk/app-release.apk
