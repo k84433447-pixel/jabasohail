@@ -35,3 +35,29 @@ jobs:
         with:
           name: ipa-hotel
           path: jabasohail-hotel/ios-hotel-unsigned.ipa
+  exe-hotel:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "3.24.0", channel: stable }
+      - run: cd jabasohail-hotel && flutter create . --platforms=windows --org ir.jabasohail && flutter pub get && flutter build windows --release
+      - shell: pwsh
+        run: Compress-Archive -Path "jabasohail-hotel/build/windows/x64/runner/Release/*" -DestinationPath "windows-hotel.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exe-hotel
+          path: windows-hotel.zip
+  exe-accounting:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "3.24.0", channel: stable }
+      - run: cd jabasohail-accounting && flutter create . --platforms=windows --org ir.jabasohail && flutter pub get && flutter build windows --release
+      - shell: pwsh
+        run: Compress-Archive -Path "jabasohail-accounting/build/windows/x64/runner/Release/*" -DestinationPath "windows-accounting.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exe-accounting
+          path: windows-accounting.zip
